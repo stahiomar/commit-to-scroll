@@ -1,9 +1,12 @@
-async function hasCommittedToday(username) {
+async function hasCommittedToday(username, token) {
   if (!username) return false;
   try {
     const host = "api." + "github.com";
-    const url = `https://${host}/users/${encodeURIComponent(username)}/events/public`;
-    const response = await fetch(url);
+    const endpoint = token ? "events" : "events/public";
+    const url = `https://${host}/users/${encodeURIComponent(username)}/${endpoint}`;
+    
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    const response = await fetch(url, { headers, cache: "no-store" });
     
     if (!response.ok) return false;
     const events = await response.json();
@@ -21,8 +24,8 @@ async function hasCommittedToday(username) {
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === "checkGitHub") {
-    chrome.storage.local.get(["githubUser"], async (data) => {
-      const unlocked = await hasCommittedToday(data.githubUser);
+    chrome.storage.local.get(["githubUser", "githubToken"], async (data) => {
+      const unlocked = await hasCommittedToday(data.githubUser, data.githubToken);
       sendResponse({ unlocked });
     });
     return true;

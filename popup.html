@@ -2,13 +2,18 @@
 <html>
 <head>
   <style>
-    body { width: 220px; font-family: sans-serif; padding: 10px; }
+    body { width: 240px; font-family: sans-serif; padding: 10px; }
     input, button { width: 100%; margin-top: 8px; padding: 6px; box-sizing: border-box; }
+    label { font-size: 12px; font-weight: bold; display: block; margin-top: 8px; }
   </style>
 </head>
 <body>
   <label for="username">GitHub Username:</label>
-  <input type="text" id="username" placeholder="e.g., torvalds">
+  <input type="text" id="username" placeholder="stahiomar">
+  
+  <label for="token">Personal Access Token (for private repos):</label>
+  <input type="password" id="token" placeholder="ghp_... (optional)">
+  
   <button id="save">Save & Check</button>
   <p id="status" style="font-size: 12px; color: green;"></p>
   <script src="popup.js"></script>
