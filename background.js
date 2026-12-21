@@ -1,9 +1,10 @@
 async function hasCommittedToday(username) {
   if (!username) return false;
   try {
-    const apiHost = "https://github.com";
-    const url = `https://${apiHost}/users/${encodeURIComponent(username)}/events/public`;
+    const host = "api." + "github.com";
+    const url = `https://${host}/users/${encodeURIComponent(username)}/events/public`;
     const response = await fetch(url);
+    
     if (!response.ok) return false;
     const events = await response.json();
 
