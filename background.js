@@ -39,3 +39,20 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     return true;
   }
 });
+
+chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+  if (!changeInfo.url) return;
+
+  const isExtensionPage =
+    changeInfo.url.startsWith("chrome://extensions") ||
+    changeInfo.url.startsWith("brave://extensions") ||
+    changeInfo.url.startsWith("edge://extensions");
+
+  if (isExtensionPage) {
+    chrome.storage.local.get(["strictUntil"], (data) => {
+      if (data.strictUntil && Date.now() < data.strictUntil) {
+        chrome.tabs.update(tabId, { url: "about:blank" });
+      }
+    });
+  }
+});
