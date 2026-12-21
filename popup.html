@@ -2,20 +2,40 @@
 <html>
 <head>
   <style>
-    body { width: 240px; font-family: sans-serif; padding: 10px; }
-    input, button { width: 100%; margin-top: 8px; padding: 6px; box-sizing: border-box; }
-    label { font-size: 12px; font-weight: bold; display: block; margin-top: 8px; }
+    body { width: 260px; font-family: sans-serif; padding: 12px; color: #24292f; }
+    label.title { font-size: 12px; font-weight: bold; display: block; margin-top: 10px; }
+    input[type="text"], input[type="password"], input[type="number"] {
+      width: 100%; margin-top: 4px; padding: 6px; box-sizing: border-box;
+    }
+    .platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 6px; font-size: 12px; }
+    .platforms label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+    button { width: 100%; margin-top: 12px; padding: 8px; background: #2da44e; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #2c974b; }
+    #status { font-size: 12px; margin-top: 8px; text-align: center; font-weight: bold; }
   </style>
 </head>
 <body>
-  <label for="username">GitHub Username:</label>
+  <label class="title" for="username">GitHub Username:</label>
   <input type="text" id="username" placeholder="stahiomar">
-  
-  <label for="token">Personal Access Token (for private repos):</label>
-  <input type="password" id="token" placeholder="ghp_... (optional)">
-  
+
+  <label class="title" for="token">Personal Access Token (optional):</label>
+  <input type="password" id="token" placeholder="ghp_...">
+
+  <label class="title" for="scrollMinutes">Scroll Time per Commit (minutes):</label>
+  <input type="number" id="scrollMinutes" min="1" max="1440" value="15">
+
+  <label class="title">Platforms to Block:</label>
+  <div class="platforms">
+    <label><input type="checkbox" value="facebook.com" checked> Facebook</label>
+    <label><input type="checkbox" value="x.com" checked> X / Twitter</label>
+    <label><input type="checkbox" value="instagram.com" checked> Instagram</label>
+    <label><input type="checkbox" value="reddit.com" checked> Reddit</label>
+    <label><input type="checkbox" value="tiktok.com" checked> TikTok</label>
+    <label><input type="checkbox" value="youtube.com"> YouTube</label>
+  </div>
+
   <button id="save">Save & Check</button>
-  <p id="status" style="font-size: 12px; color: green;"></p>
+  <p id="status"></p>
   <script src="popup.js"></script>
 </body>
 </html>
